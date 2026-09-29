@@ -12,7 +12,7 @@ export const profile = {
   location: "Konya, Türkiye",
   email: "yunusemreatmaz@gmail.com",
   summary:
-    "KTO Karatay Üniversitesi'nde 4. sınıf bilgisayar mühendisliği öğrencisiyim (GPA 3.42, tam burslu); Lublin Teknoloji Üniversitesi'nde Erasmus+ ile yapay zekâ ve makine öğrenmesi üzerine bir dönem geçirdim. Yapay zekâ destekli sistemler, IoT otomasyonu ve full-stack geliştirme üzerine projeler üretiyorum; backend ve veritabanı tarafı en sevdiğim alan.",
+    "KTO Karatay Üniversitesi'nde 4. sınıf bilgisayar mühendisliği öğrencisiyim (GNO 3.42, tam burslu); Lublin Teknik Üniversitesi'nde Erasmus+ ile yapay zekâ ve makine öğrenmesi üzerine bir dönem geçirdim. Full-stack web geliştirme, yapay zekâ tabanlı sistemler, IoT otomasyonu ve görüntü işleme üzerine uygulamalı deneyimim var; backend teknolojilerini yapay zekâ ajan (AI agent) framework'leri ve sade arayüzlerle birleştirerek işlevsel, kullanıcı dostu yazılımlar geliştiriyorum.",
   travelBlurb:
     "Kod yazmadığım zamanlarda sırt çantamla yollardayım. 17 ülke gezdim ve gezdiğim her yeri kameraya alıp 3.000+ kişilik bir izleyici kitlesiyle paylaşıyorum.",
 };
@@ -33,34 +33,32 @@ export const education = [
     detail: "GPA 3.42 / 4.00 · Tam Burslu",
   },
   {
-    school: "Lublin University of Technology",
-    degree: "Erasmus+ Exchange Program, Computer Science",
+    school: "Lublin Teknik Üniversitesi",
+    degree: "Erasmus+ Değişim Programı, Bilgisayar Bilimleri",
     period: "2025 — 2026",
-    detail: "GPA 3.85 / 4.00 · AI , Machine Learning, Advanced Python",
+    detail: "GPA 3.85 / 4.00 · Yapay Zekâ, Makine Öğrenmesi, İleri Python",
   },
 ];
 
 export const experience = [
   {
     role: "Yazılım Mühendisliği Stajyeri",
-    company: "Türk Standartları Enstitüsü (TSE)",
-    period: "2026 — Devam ediyor",
+    company: "Türk Standartları Enstitüsü (TSE) · Ankara",
+    period: "Tem — Ağu 2026",
     bullets: [
-      // TODO: Detayları netleştir — TSE'deki iki projeyi ve kullandığın
-      // teknolojileri kendi cümlelerinle yaz.
-      "Ekipler için görev yönetimi uygulaması FlowDesk'i geliştirdim (Python, Flask, SQLAlchemy, SQLite).",
-      "İkinci bir proje üzerinde çalışıyorum. (açıklama eklenecek)",
+      "Yazılım ekipleri, mentörler ve stajyerler için ekip, görev ve staj takip platformu «FlowDesk»i geliştirdim (Python, Flask, SQLAlchemy, Jinja2, Tailwind CSS, Chart.js).",
+      "Rol tabanlı yetkilendirme (Admin / Member / Intern) ve GitHub bağlantılı görev teslimleri için mentör inceleme akışı tasarladım.",
+      "CSRF koruması, parola hashleme, istek sınırlama ve e-posta doğrulama uyguladım; uygulamayı pytest test paketiyle doğruladım.",
     ],
   },
   {
     role: "Yazılım Mühendisliği Stajyeri",
-    company: "Atiker Yazılım A.Ş.",
+    company: "Atiker Yazılım A.Ş. · Konya",
     period: "2025",
     bullets: [
-      "Atiker'in kendi geliştirme dili TrObject ile «StoLog» adlı stok ve lojistik yönetim uygulamasını geliştirdim.",
-      "Mobil ve masaüstü uyumlu, dinamik sayfa yapısına sahip arayüzler tasarladım.",
-      "Giriş, kayıt, dashboard, analitik, stok takibi ve filo takibi modüllerini hayata geçirdim.",
-      "Yerel depolama için SQLite entegre edip gerçek zamanlı işlemler için dinamik SQL sorguları yazdım.",
+      "Clomosy ve TRObject ile mobil ve masaüstünde çalışan, dinamik sayfa yapısına sahip «StoLog» stok ve lojistik yönetim uygulamasını geliştirdim.",
+      "Giriş / kayıt, grafikli KPI dashboard'u, stok CRUD işlemleri ve sevkiyat takip modüllerini hayata geçirdim.",
+      "SQLite PK/FK kısıtları, parametreli SQL sorguları ve transaction yönetimiyle veri bütünlüğünü sağladım.",
     ],
   },
 ];
@@ -77,10 +75,19 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "FlowDesk",
-    tagline: "Ekipler için görev yönetimi uygulaması",
+    tagline: "Ekip, görev ve staj takip platformu",
     description:
-      "Ekiplerin işlerini tek yerden yönetmesi için geliştirdiğim görev yönetimi uygulaması. Kullanıcılar ekip oluşturabiliyor, ekibe üye ekleyebiliyor ve üyelere görev atayarak ilerlemeyi takip edebiliyor.",
-    tags: ["Python", "Flask", "SQLAlchemy", "SQLite"],
+      "TSE stajım kapsamında geliştirdiğim; yazılım ekipleri, mentörler ve stajyerler için ekip, görev ve staj takip platformu. Rol tabanlı yetkilendirme (Admin / Member / Intern), GitHub bağlantılı görev teslimleri için mentör inceleme akışı, CSRF koruması, parola hashleme, istek sınırlama ve e-posta doğrulama içeriyor; uygulama pytest test paketiyle doğrulandı.",
+    tags: [
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "Alembic",
+      "Jinja2",
+      "Tailwind CSS",
+      "Chart.js",
+      "pytest",
+    ],
     href: "https://github.com/yunopo42/FlowDesk-TaskManagementSystemForTeams",
     featured: true,
   },
@@ -125,8 +132,8 @@ export const projects: Project[] = [
     name: "Ultimate Finance Terminal",
     tagline: "Masaüstü finans takip uygulaması",
     description:
-      "Python ve PyQt5 ile geliştirilmiş masaüstü finansal takip uygulaması. requests ve BeautifulSoup ile canlı finansal veriyi web'den çekiyor, HTML yapılarını ayrıştırıp ham piyasa verisini sayısal formata çeviriyor ve Matplotlib ile görselleştiriyor.",
-    tags: ["Python", "PyQt5", "BeautifulSoup", "Matplotlib", "Web Scraping"],
+      "Python ve CustomTkinter ile geliştirilmiş, katmanlı (veri / servis / arayüz) mimariye sahip masaüstü finans uygulaması. requests ve BeautifulSoup ile altın, dolar ve euro fiyatlarını anlık takip ediyor; portföy takibi, Matplotlib ile geçmiş fiyat grafikleri, SQLite ile veri kalıcılığı ve eşik tabanlı masaüstü fiyat alarmları sunuyor.",
+    tags: ["Python", "CustomTkinter", "BeautifulSoup", "Matplotlib", "SQLite"],
     href: "https://github.com/yunopo42/ULTIMATE-FINANCE-TERMINAL",
   },
   {
@@ -142,18 +149,27 @@ export const projects: Project[] = [
 export const skills = [
   {
     group: "Diller",
-    items: ["Python", "Java", "TypeScript", "JavaScript", "SQL", "C", "Dart"],
+    items: [
+      "Python",
+      "Java",
+      "C",
+      "SQL",
+      "TypeScript",
+      "JavaScript",
+      "Dart (Flutter)",
+    ],
   },
   {
     group: "Backend & Veritabanı",
     items: [
+      "Flask",
+      "SQLAlchemy",
       "Node.js",
       "Express",
       "Next.js API Routes",
       "PostgreSQL",
       "Supabase",
       "SQLite",
-      "better-sqlite3",
     ],
   },
   {
@@ -161,11 +177,12 @@ export const skills = [
     items: [
       "TensorFlow",
       "TensorFlow.js",
+      "Keras",
       "Scikit-learn",
       "OpenCV",
       "Random Forest",
       "CNN",
-      "Prompt Engineering",
+      "LLM Entegrasyonu",
     ],
   },
   {
@@ -173,11 +190,11 @@ export const skills = [
     items: [
       "Next.js",
       "React",
-      "Vanilla JavaScript",
-      "CSS3",
-      "CSS Modules",
+      "Tailwind CSS",
+      "CSS3 / CSS Modules",
+      "Jinja2",
       "Chart.js",
-      "PyQt5",
+      "CustomTkinter",
     ],
   },
   {
@@ -185,15 +202,25 @@ export const skills = [
     items: [
       "ESP32",
       "ESP32-CAM",
-      "MQTT",
-      "HiveMQ Cloud",
+      "MQTT (HiveMQ Cloud)",
       "DHT22",
-      "OLED Display",
+      "LDR",
+      "Toprak Nemi Sensörü",
+      "OLED Ekran",
     ],
   },
   {
     group: "Araçlar",
-    items: ["Git", "Docker", "Linux", "Render", "Cursor", "Claude"],
+    items: [
+      "Git",
+      "Docker",
+      "Linux",
+      "pytest",
+      "Render",
+      "Cursor",
+      "Google Antigravity",
+      "Claude",
+    ],
   },
 ];
 
@@ -201,8 +228,9 @@ export const certificates = [
   "İHA-1 Drone Pilotu Sertifikası",
   "Python & TensorFlow — BTK Akademi",
   "Java Programlama — BTK Akademi",
-  "Malware Analizi — Kapsül",
-  "Ethical Hacking — Udemy",
+  "Zararlı Yazılım Analizi — Kapsül",
+  "Etik Hacking — Udemy",
+  "Ağ Saldırıları — Udemy",
   "CubeSat Tasarımı — Kapsül",
 ];
 
