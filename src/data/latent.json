@@ -1,0 +1,624 @@
+{
+ "model": "multilingual-e5-large",
+ "dim": 1024,
+ "points": [
+  {
+   "id": "ambarci",
+   "label": "Ambarcı",
+   "kind": "project",
+   "href": "#yapay-zeka",
+   "icon": "claude",
+   "x": 0.5105,
+   "y": 0.5321
+  },
+  {
+   "id": "bilge",
+   "label": "Bilge modeli testi",
+   "kind": "project",
+   "href": "#yapay-zeka",
+   "icon": "huggingface",
+   "x": 0.248,
+   "y": 0.5577
+  },
+  {
+   "id": "sat2soil",
+   "label": "Sat2Soil",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "fastapi",
+   "x": 0.3353,
+   "y": 0.6283
+  },
+  {
+   "id": "pasaportik",
+   "label": "Pasaportik",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "android",
+   "x": 0.2541,
+   "y": 0.1941
+  },
+  {
+   "id": "vakit",
+   "label": "Temkinli Vakit",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "googleplay",
+   "x": 0.2518,
+   "y": 0.3241
+  },
+  {
+   "id": "flowdesk",
+   "label": "FlowDesk",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "flask",
+   "x": 0.3898,
+   "y": 0.3851
+  },
+  {
+   "id": "sera",
+   "label": "Otonom Sera 365",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "espressif",
+   "x": 0.3864,
+   "y": 0.5151
+  },
+  {
+   "id": "erasmushub",
+   "label": "ErasmusHub",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "nextdotjs",
+   "x": 0.3454,
+   "y": 0.2676
+  },
+  {
+   "id": "finance",
+   "label": "Finance Terminal",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "python",
+   "x": 0.2965,
+   "y": 0.4427
+  },
+  {
+   "id": "vardiya",
+   "label": "Vardiya Takip",
+   "kind": "project",
+   "href": "#projeler",
+   "x": 0.4927,
+   "y": 0.404
+  },
+  {
+   "id": "robotaksi",
+   "label": "Robotaksi",
+   "kind": "project",
+   "href": "#projeler",
+   "icon": "opencv",
+   "x": 0.6104,
+   "y": 0.4963
+  },
+  {
+   "id": "lal",
+   "label": "LÂL Kolye",
+   "kind": "project",
+   "href": "#tasarimlar",
+   "icon": "threedotjs",
+   "x": 0.1817,
+   "y": 0.4202
+  },
+  {
+   "id": "akinti",
+   "label": "İki Akıntı",
+   "kind": "project",
+   "href": "#tasarimlar",
+   "x": 0.05,
+   "y": 0.3359
+  },
+  {
+   "id": "silikon",
+   "label": "Silikon Atölyesi",
+   "kind": "project",
+   "href": "#tasarimlar",
+   "icon": "webgl",
+   "x": 0.0599,
+   "y": 0.4653
+  },
+  {
+   "id": "python",
+   "label": "Python",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "python",
+   "x": 0.2451,
+   "y": 0.6929
+  },
+  {
+   "id": "ts",
+   "label": "TypeScript",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "typescript",
+   "x": 0.3389,
+   "y": 0.7613
+  },
+  {
+   "id": "kotlin",
+   "label": "Kotlin",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "kotlin",
+   "x": 0.05,
+   "y": 0.8608
+  },
+  {
+   "id": "sql",
+   "label": "SQL",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "x": 0.5366,
+   "y": 0.8171
+  },
+  {
+   "id": "nest",
+   "label": "NestJS",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "nestjs",
+   "x": 0.5909,
+   "y": 0.9295
+  },
+  {
+   "id": "node",
+   "label": "Node.js",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "nodedotjs",
+   "x": 0.3947,
+   "y": 0.871
+  },
+  {
+   "id": "pg",
+   "label": "PostgreSQL",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "postgresql",
+   "x": 0.7242,
+   "y": 0.7073
+  },
+  {
+   "id": "supabase",
+   "label": "Supabase",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "supabase",
+   "x": 0.6801,
+   "y": 0.8627
+  },
+  {
+   "id": "sqlite",
+   "label": "SQLite",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "sqlite",
+   "x": 0.6263,
+   "y": 0.7514
+  },
+  {
+   "id": "rn",
+   "label": "React Native",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "react",
+   "x": 0.1425,
+   "y": 0.8014
+  },
+  {
+   "id": "compose",
+   "label": "Jetpack Compose",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "jetpackcompose",
+   "x": 0.1374,
+   "y": 0.9312
+  },
+  {
+   "id": "next",
+   "label": "Next.js",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "nextdotjs",
+   "x": 0.4869,
+   "y": 0.9312
+  },
+  {
+   "id": "tailwind",
+   "label": "Tailwind CSS",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "tailwindcss",
+   "x": 0.4444,
+   "y": 0.7568
+  },
+  {
+   "id": "tf",
+   "label": "TensorFlow",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "tensorflow",
+   "x": 0.05,
+   "y": 0.5987
+  },
+  {
+   "id": "sk",
+   "label": "Scikit-learn",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "scikitlearn",
+   "x": 0.1425,
+   "y": 0.6714
+  },
+  {
+   "id": "cv",
+   "label": "OpenCV",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "opencv",
+   "x": 0.05,
+   "y": 0.7308
+  },
+  {
+   "id": "llm",
+   "label": "LLM entegrasyonu",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "claude",
+   "x": 0.1442,
+   "y": 0.5414
+  },
+  {
+   "id": "esp",
+   "label": "ESP32",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "espressif",
+   "x": 0.5386,
+   "y": 0.6657
+  },
+  {
+   "id": "mqtt",
+   "label": "MQTT",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "mqtt",
+   "x": 0.4393,
+   "y": 0.627
+  },
+  {
+   "id": "docker",
+   "label": "Docker",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "docker",
+   "x": 0.3026,
+   "y": 0.9312
+  },
+  {
+   "id": "git",
+   "label": "Git",
+   "kind": "skill",
+   "href": "#yetkinlikler",
+   "icon": "git",
+   "x": 0.2451,
+   "y": 0.8229
+  },
+  {
+   "id": "tse",
+   "label": "TSE stajı",
+   "kind": "project",
+   "href": "#hakkimda",
+   "x": 0.5927,
+   "y": 0.3683
+  },
+  {
+   "id": "atiker",
+   "label": "Atiker stajı",
+   "kind": "project",
+   "href": "#hakkimda",
+   "x": 0.7108,
+   "y": 0.5305
+  },
+  {
+   "id": "lublin",
+   "label": "Lublin, Erasmus+",
+   "kind": "travel",
+   "href": "#hakkimda",
+   "flag": "pl",
+   "x": 0.6931,
+   "y": 0.4024
+  },
+  {
+   "id": "insta",
+   "label": "Bir Deli Gezgin",
+   "kind": "travel",
+   "href": "#gezi",
+   "icon": "instagram",
+   "x": 0.1484,
+   "y": 0.2939
+  },
+  {
+   "id": "drone",
+   "label": "Drone pilotu",
+   "kind": "travel",
+   "href": "#hakkimda",
+   "x": 0.6369,
+   "y": 0.6221
+  },
+  {
+   "id": "iller",
+   "label": "Türkiye'de 41 il",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "tr",
+   "x": 0.7422,
+   "y": 0.2878
+  },
+  {
+   "id": "avrupa",
+   "label": "Avrupa'da 23 şehir",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "eu",
+   "x": 0.5994,
+   "y": 0.2385
+  },
+  {
+   "id": "mk",
+   "label": "Üsküp",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "mk",
+   "x": 0.95,
+   "y": 0.0625
+  },
+  {
+   "id": "rs",
+   "label": "Belgrad",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "rs",
+   "x": 0.8982,
+   "y": 0.1752
+  },
+  {
+   "id": "hu",
+   "label": "Budapeşte",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "hu",
+   "x": 0.846,
+   "y": 0.0625
+  },
+  {
+   "id": "cz",
+   "label": "Prag",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "cz",
+   "x": 0.95,
+   "y": 0.418
+  },
+  {
+   "id": "pl",
+   "label": "Varşova",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "pl",
+   "x": 0.8461,
+   "y": 0.2941
+  },
+  {
+   "id": "de",
+   "label": "Berlin",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "de",
+   "x": 0.7942,
+   "y": 0.1752
+  },
+  {
+   "id": "nl",
+   "label": "Amsterdam",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "nl",
+   "x": 0.6902,
+   "y": 0.1752
+  },
+  {
+   "id": "fr",
+   "label": "Paris",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "fr",
+   "x": 0.8324,
+   "y": 0.423
+  },
+  {
+   "id": "it",
+   "label": "Roma",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "it",
+   "x": 0.5466,
+   "y": 0.1265
+  },
+  {
+   "id": "at",
+   "label": "Viyana",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "at",
+   "x": 0.742,
+   "y": 0.0625
+  },
+  {
+   "id": "ro",
+   "label": "Bükreş",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "ro",
+   "x": 0.6371,
+   "y": 0.0625
+  },
+  {
+   "id": "bg",
+   "label": "Sofya",
+   "kind": "travel",
+   "href": "#gezi",
+   "flag": "bg",
+   "x": 0.95,
+   "y": 0.288
+  }
+ ],
+ "queries": [
+  {
+   "q": "Yapay zekâ ajanı geliştirdi mi?",
+   "hits": [
+    [
+     "ambarci",
+     0.82
+    ],
+    [
+     "sera",
+     0.792
+    ],
+    [
+     "sk",
+     0.788
+    ]
+   ]
+  },
+  {
+   "q": "Google Play'de uygulaması var mı?",
+   "hits": [
+    [
+     "vakit",
+     0.835
+    ],
+    [
+     "rn",
+     0.831
+    ],
+    [
+     "pasaportik",
+     0.815
+    ]
+   ]
+  },
+  {
+   "q": "Hangi dil modellerini test etti?",
+   "hits": [
+    [
+     "bilge",
+     0.842
+    ],
+    [
+     "llm",
+     0.81
+    ],
+    [
+     "tse",
+     0.808
+    ]
+   ]
+  },
+  {
+   "q": "Çiftçiler için ne yaptı?",
+   "hits": [
+    [
+     "sat2soil",
+     0.797
+    ],
+    [
+     "nest",
+     0.767
+    ],
+    [
+     "sera",
+     0.76
+    ]
+   ]
+  },
+  {
+   "q": "Görüntü işleme biliyor mu?",
+   "hits": [
+    [
+     "cv",
+     0.845
+    ],
+    [
+     "tf",
+     0.818
+    ],
+    [
+     "robotaksi",
+     0.808
+    ]
+   ]
+  },
+  {
+   "q": "Hangi veritabanlarını kullanıyor?",
+   "hits": [
+    [
+     "pg",
+     0.837
+    ],
+    [
+     "supabase",
+     0.837
+    ],
+    [
+     "sqlite",
+     0.826
+    ]
+   ]
+  },
+  {
+   "q": "Nerede staj yaptı?",
+   "hits": [
+    [
+     "tse",
+     0.861
+    ],
+    [
+     "atiker",
+     0.847
+    ],
+    [
+     "lublin",
+     0.827
+    ]
+   ]
+  },
+  {
+   "q": "Avrupa'da nereleri gezdi?",
+   "hits": [
+    [
+     "avrupa",
+     0.862
+    ],
+    [
+     "iller",
+     0.828
+    ],
+    [
+     "de",
+     0.821
+    ]
+   ]
+  }
+ ]
+}

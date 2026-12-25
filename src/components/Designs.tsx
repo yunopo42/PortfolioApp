@@ -7,7 +7,7 @@ import ExternalArrow from "./ExternalArrow";
 
 export default function Designs() {
   return (
-    <Section id="tasarimlar" index="03" title="Site Tasarımları">
+    <Section id="tasarimlar" index="04" title="Site Tasarımları">
       <Reveal>
         <p className="max-w-2xl leading-relaxed text-muted">
           Farklı konular için tasarlayıp kodladığım örnek web siteleri. Her biri

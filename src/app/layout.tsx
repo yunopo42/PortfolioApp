@@ -23,7 +23,7 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   // metadataBase: og:image gibi göreli adresleri mutlak URL'e çevirir.
   metadataBase: new URL(siteUrl),
-  title: `${profile.name} — ${profile.title}`,
+  title: `${profile.name} — ${profile.headline}`,
   description: profile.summary,
   openGraph: {
     title: `${profile.name} — ${profile.tagline}`,

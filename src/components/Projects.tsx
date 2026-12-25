@@ -1,4 +1,6 @@
 import { projects, type Project } from "@/data/content";
+import LinkButton, { PlaySoon } from "./LinkButton";
+import TechList from "./TechList";
 import ProjectStage from "./ProjectStage";
 import Section from "./Section";
 import Reveal from "./Reveal";
@@ -6,20 +8,11 @@ import Reveal from "./Reveal";
 function Links({ p }: { p: Project }) {
   if (!p.links.length && !p.status) return null;
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+    <div className="flex flex-wrap items-center gap-3">
       {p.links.map((l) => (
-        <a
-          key={l.href}
-          href={l.href}
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label={`${p.name}: ${l.label}`}
-          className="py-1 font-medium text-tech underline decoration-tech/40 underline-offset-4 transition hover:decoration-tech"
-        >
-          {l.label}
-        </a>
+        <LinkButton key={l.href} href={l.href} label={l.label} context={p.name} />
       ))}
-      {p.status && <span className="text-muted">{p.status}</span>}
+      {p.status && <PlaySoon label={p.status} />}
     </div>
   );
 }
@@ -45,10 +38,7 @@ function ProjectCard({ p, lead = false }: { p: Project; lead?: boolean }) {
         </div>
         <div className="flex flex-1 flex-col gap-4">
           <p className="text-sm leading-relaxed text-muted">{p.description}</p>
-          <p className="text-xs leading-relaxed text-fg/80">
-            <span className="sr-only">Teknolojiler: </span>
-            {p.tags.join(" / ")}
-          </p>
+          <TechList items={p.tags} />
           <div className="mt-auto">
             <Links p={p} />
           </div>
@@ -61,7 +51,7 @@ function ProjectCard({ p, lead = false }: { p: Project; lead?: boolean }) {
 export default function Projects() {
   const [lead, ...rest] = projects;
   return (
-    <Section id="projeler" index="02" title="Projeler">
+    <Section id="projeler" index="03" title="Projeler">
       <Reveal>
         <ProjectCard p={lead} lead />
       </Reveal>

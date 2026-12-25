@@ -34,6 +34,7 @@ export default function IntroGate({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       <motion.div
+        data-ready={done}
         initial={{ opacity: 0 }}
         animate={{ opacity: done ? 1 : 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}

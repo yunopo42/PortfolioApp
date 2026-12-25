@@ -8,6 +8,7 @@ export const siteUrl = "https://yunus-emre-atmaz.vercel.app";
 export const profile = {
   name: "Yunus Emre Atmaz",
   title: "Bilgisayar Mühendisliği Öğrencisi",
+  headline: "Üretken yapay zekâ geliştiricisi",
   tagline: "Kod yazan gezgin",
   location: "Konya, Türkiye",
   email: "yunusemreatmaz@gmail.com",
@@ -125,6 +126,19 @@ export const projects: Project[] = [
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.yunopo42.vakit" },
       { label: "temkinlivakit.site", href: "https://www.temkinlivakit.site/" },
+    ],
+  },
+  {
+    name: "Sat2Soil",
+    tagline: "Çiftçiler için NASA verisiyle karar desteği",
+    description:
+      "NASA Space Apps Challenge 2026'da beş kişilik Hermes Five ekibiyle geliştirdik. Tarlanın iklim geçmişini NASA'dan çekip ürün rotasyonu ve su ihtiyacı için açıklanabilir seçenekler çıkarıyor. Pilot bölge Konya Ovası.",
+    tags: ["FastAPI", "Python", "TypeScript", "Supabase"],
+    accent: "#4a6b2a",
+    web: "/projects/sat2soil.webp",
+    links: [
+      { label: "Canlı uygulama", href: "https://sat2-soil.vercel.app" },
+      { label: "Kaynak kod", href: "https://github.com/yunopo42/Sat2Soil" },
     ],
   },
   {
@@ -320,6 +334,11 @@ export const skills = [
   {
     group: "Yapay Zekâ & ML",
     items: [
+      "Claude API",
+      "Ajan ve araç çağırma",
+      "Embedding ve anlamsal arama",
+      "Hugging Face",
+      "PyTorch",
       "TensorFlow",
       "TensorFlow.js",
       "Keras",
@@ -327,7 +346,6 @@ export const skills = [
       "OpenCV",
       "Random Forest",
       "CNN",
-      "LLM Entegrasyonu",
     ],
   },
   {
@@ -364,7 +382,7 @@ export const skills = [
       "Render",
       "Cursor",
       "Google Antigravity",
-      "Claude",
+      "Claude Code",
     ],
   },
 ];

@@ -3,6 +3,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const SECTIONS = [
   { href: "#hakkimda", label: "Hakkımda" },
+  { href: "#yapay-zeka", label: "Yapay zekâ" },
   { href: "#projeler", label: "Projeler" },
   { href: "#tasarimlar", label: "Tasarımlar" },
   { href: "#yetkinlikler", label: "Yetkinlikler" },
@@ -35,7 +36,7 @@ export default function SiteNav() {
         </div>
 
         {/* Mobil: linkler ikinci satırda, gerekirse yatay kaydırılabilir */}
-        <ul className="mt-2 flex items-center gap-x-4 overflow-x-auto whitespace-nowrap pb-1 text-sm text-muted sm:hidden">
+        <ul className="no-scrollbar mt-2 flex items-center gap-x-4 overflow-x-auto whitespace-nowrap pb-1 text-sm text-muted sm:hidden">
           {SECTIONS.map((s) => (
             <li key={s.href}>
               <a href={s.href} className="transition hover:text-fg">

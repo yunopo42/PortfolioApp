@@ -1,51 +1,60 @@
 import { profile } from "@/data/content";
-import BoardingPass from "./BoardingPass";
-import Reveal from "./Reveal";
+import LatentMap from "./LatentMap";
 import Social from "./Social";
+
+// Cümlenin multilingual-e5-large tokenizer'ından çıkan gerçek parçaları.
+const TOKENS = ["Dil", " modelleri", "ni", " çalışan", " ürünler", "e", " dönüştü", "r", "üyorum", "."];
+const TINTS = ["bg-tok-1", "bg-tok-2", "bg-tok-3", "bg-tok-4"];
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-12 sm:pt-20 lg:grid-cols-[1fr_auto] lg:gap-16">
-      <div className="min-w-0">
-        <Reveal>
-          <h1 className="font-display text-5xl font-bold leading-[0.98] tracking-tight sm:text-7xl">
-            {profile.name}
-          </h1>
-        </Reveal>
+    <section className="mx-auto grid w-full max-w-6xl items-start gap-12 px-6 pb-20 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+      <div className="min-w-0 lg:sticky lg:top-28">
+        <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
+          {profile.name}
+        </h1>
+        <p className="mt-5 text-lg text-tech sm:text-xl">{profile.headline}</p>
 
-        <Reveal delay={0.08}>
-          <p className="mt-6 text-lg text-travel sm:text-xl">
-            {profile.title}, {profile.location}
-          </p>
-          <p className="mt-4 max-w-xl leading-relaxed text-muted">
-            Yapay zekâ destekli sistemler, mobil uygulamalar ve full-stack web
-            üzerine çalışıyorum. Backend ve veritabanı en sevdiğim alan. Kod
-            yazmadığım zamanlarda yollardayım.
-          </p>
-        </Reveal>
+        <p className="mt-10 font-display text-3xl font-semibold leading-[1.35] tracking-tight sm:text-4xl sm:leading-[1.35]">
+          <span className="sr-only">{TOKENS.join("")}</span>
+          <span aria-hidden>
+            {TOKENS.map((t, i) => (
+              <span key={i}>
+                {t.startsWith(" ") && " "}
+                <span
+                  className={`token rounded-[0.2em] py-[0.08em] ${TINTS[i % TINTS.length]}`}
+                  style={{ animationDelay: `${0.35 + i * 0.13}s` }}
+                >
+                  {t.trim()}
+                </span>
+              </span>
+            ))}
+          </span>
+        </p>
 
-        <Reveal delay={0.16}>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#projeler"
-              className="rounded-full bg-[#0e7490] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#0b5f76]"
-            >
-              Projelerime bak
-            </a>
-            <a
-              href="#iletisim"
-              className="rounded-full border border-line px-6 py-3 text-sm text-fg transition hover:border-tech hover:text-tech"
-            >
-              İletişime geç
-            </a>
-          </div>
-          <Social className="mt-8" />
-        </Reveal>
+        <p className="mt-8 max-w-lg leading-relaxed text-muted">
+          Araç çağıran ajanlar, mobil uygulamalar ve arkalarındaki backend&apos;i
+          geliştiriyorum. {profile.title}, {profile.location}.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#yapay-zeka"
+            className="inline-flex min-h-12 items-center rounded-xl bg-fg px-6 text-sm font-medium text-ink transition hover:opacity-85"
+          >
+            Yapay zekâ işlerim
+          </a>
+          <a
+            href="#projeler"
+            className="inline-flex min-h-12 items-center rounded-xl border border-line px-6 text-sm font-medium text-fg transition hover:border-fg/40"
+          >
+            Tüm projeler
+          </a>
+        </div>
+        <Social className="mt-8" />
       </div>
 
-      <Reveal delay={0.12} className="w-full max-w-sm lg:w-96">
-        <BoardingPass />
-      </Reveal>
+      <LatentMap />
     </section>
   );
 }

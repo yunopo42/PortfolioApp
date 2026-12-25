@@ -11,9 +11,14 @@
   --line: #e4e7ec; /* kenarlıklar */
   --fg: #0f1720; /* ana metin */
   --muted: #5b6773; /* soluk metin */
-  --tech: #0e7490; /* teknoloji vurgusu */
+  --tech: #007a9e; /* teknoloji vurgusu */
   --travel: #b45309; /* gezi vurgusu */
-  --glow: rgba(14, 116, 144, 0.08);
+  --glow: rgba(0, 122, 158, 0.08);
+  /* Tokenizer renkleri: girişteki cümle */
+  --tok-1: #cdeaf3;
+  --tok-2: #fde2c4;
+  --tok-3: #d8eecb;
+  --tok-4: #f8d5d8;
 }
 
 /* Karanlık tema */
@@ -26,6 +31,10 @@
   --tech: #22d3ee;
   --travel: #f59e0b;
   --glow: rgba(34, 211, 238, 0.1);
+  --tok-1: #10495c;
+  --tok-2: #63400f;
+  --tok-3: #2c4f22;
+  --tok-4: #612c35;
 }
 
 /* @theme inline: değeri sabitlemek yerine değişkene bağlar,
@@ -38,6 +47,10 @@
   --color-muted: var(--muted);
   --color-tech: var(--tech);
   --color-travel: var(--travel);
+  --color-tok-1: var(--tok-1);
+  --color-tok-2: var(--tok-2);
+  --color-tok-3: var(--tok-3);
+  --color-tok-4: var(--tok-4);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -59,6 +72,29 @@ body {
     transparent
   );
   background-repeat: no-repeat;
+}
+
+/* Yatay kayan satırlarda (mobil menü, sorular) çubuğu gizler. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Girişteki cümle, açılış animasyonu bitince token token belirir. */
+.token {
+  opacity: 0;
+}
+
+[data-ready="true"] .token {
+  animation: token-in 0.25s ease-out forwards;
+}
+
+@keyframes token-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* --- Türkiye haritası ---

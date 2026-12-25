@@ -1,21 +1,14 @@
-import Image from "next/image";
 import { profile, education, experience, languages, certificates } from "@/data/content";
+import BoardingPass from "./BoardingPass";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
 export default function About() {
   return (
     <Section id="hakkimda" index="01" title="Hakkımda">
-      <div className="grid gap-8 sm:grid-cols-[220px_1fr] sm:gap-10">
+      <div className="grid items-center gap-10 lg:grid-cols-[384px_1fr] lg:gap-14">
         <Reveal>
-          <Image
-            src="/profil.jpg"
-            alt={profile.name}
-            width={440}
-            height={550}
-            sizes="(min-width: 640px) 220px, 100vw"
-            className="w-full rounded-2xl border border-line object-cover"
-          />
+          <BoardingPass />
         </Reveal>
 
         <div>

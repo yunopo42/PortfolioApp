@@ -212,7 +212,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
             </div>
             <div className="text-white">
               <Typed
-                text={`${profile.name} — Bilgisayar Mühendisi`}
+                text={`${profile.name} — ${profile.headline}`}
                 delay={0.75}
               />
             </div>
@@ -269,7 +269,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: T.nameIn + 0.45 }}
         >
-          {profile.tagline}
+          {profile.headline}
         </motion.p>
       </motion.div>
 

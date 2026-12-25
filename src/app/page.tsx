@@ -3,6 +3,7 @@ import IntroGate from "@/components/IntroGate";
 import SiteNav from "@/components/SiteNav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import AiWork from "@/components/AiWork";
 import Projects from "@/components/Projects";
 import Designs from "@/components/Designs";
 import Skills from "@/components/Skills";
@@ -18,6 +19,7 @@ export default function Page() {
       <main className="flex-1">
         <Hero />
         <About />
+        <AiWork />
         <Projects />
         <Designs />
         <Skills />

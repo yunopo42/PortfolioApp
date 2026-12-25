@@ -26,7 +26,6 @@ export default function BoardingPass() {
           alt={profile.name}
           width={176}
           height={220}
-          loading="eager"
           sizes="88px"
           className="h-[110px] w-[88px] rounded-xl object-cover"
         />
