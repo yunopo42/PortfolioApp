@@ -12,7 +12,7 @@ export const profile = {
   location: "Konya, Türkiye",
   email: "yunusemreatmaz@gmail.com",
   summary:
-    "KTO Karatay Üniversitesi'nde 4. sınıf bilgisayar mühendisliği öğrencisiyim (GNO 3.42, tam burslu); Lublin Teknik Üniversitesi'nde Erasmus+ ile yapay zekâ ve makine öğrenmesi üzerine bir dönem geçirdim. Full-stack web geliştirme, yapay zekâ tabanlı sistemler, IoT otomasyonu ve görüntü işleme üzerine uygulamalı deneyimim var; backend teknolojilerini yapay zekâ ajan (AI agent) framework'leri ve sade arayüzlerle birleştirerek işlevsel, kullanıcı dostu yazılımlar geliştiriyorum.",
+    "KTO Karatay Üniversitesi'nde 4. sınıf bilgisayar mühendisliği öğrencisiyim (GNO 3.42, tam burslu); Lublin Teknik Üniversitesi'nde Erasmus+ ile yapay zekâ ve makine öğrenmesi üzerine bir dönem geçirdim. Full-stack web ve mobil uygulama geliştirme, yapay zekâ tabanlı sistemler, IoT otomasyonu ve görüntü işleme üzerine uygulamalı deneyimim var; MVP geliştirme ile UI/UX tasarımına ilgi duyuyor, backend teknolojilerini yapay zekâ ajan (AI agent) framework'leri ve sade arayüzlerle birleştirerek işlevsel, kullanıcı dostu yazılımlar geliştiriyorum.",
   travelBlurb:
     "Kod yazmadığım zamanlarda sırt çantamla yollardayım. 17 ülke gezdim ve gezdiğim her yeri kameraya alıp 3.000+ kişilik bir izleyici kitlesiyle paylaşıyorum.",
 };
@@ -74,6 +74,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Ambarcı",
+    tagline: "Yapay zekâ asistanlı çok şirketli stok takip sistemi",
+    description:
+      "Bitirme projem (Senior Design): saha çalışanlarının mobil uygulamadaki yapay zekâ asistanıyla yazarak veya konuşarak stok işlemi yaptığı, yöneticilerin ise web panelinden yönettiği çok şirketli stok takip sistemi. Mobil (Expo) ve web (Next.js) aynı REST API'yi (NestJS) kullanıyor; veriler Supabase PostgreSQL'de, şirketler arası izolasyon ve kimlik doğrulama ile tutuluyor. Asistan yalnızca öneri üretiyor; stok ancak kullanıcı onayladığında tek bir veritabanı transaction'ıyla değişiyor. Ortak Zod şemaları API ve istemcilerde aynı tipleri paylaşıyor; ürünler Excel/CSV ile içe aktarılabiliyor.",
+    tags: [
+      "NestJS",
+      "Next.js",
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Zod",
+      "Claude API",
+    ],
+    href: "https://ambarci-app.vercel.app",
+    featured: true,
+  },
+  {
     name: "FlowDesk",
     tagline: "Ekip, görev ve staj takip platformu",
     description:
@@ -110,13 +129,44 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    name: "Pasaportik",
+    tagline: "Cihazda çalışan gezi günlüğü uygulaması",
+    description:
+      "Gezdiğim ülke ve şehirleri damgalı bir dijital pasaportta toplayan Android gezi günlüğü uygulaması: hayal listesi, telefonda kalan anılar, rotalar ve uçuşlar, günlük quiz. Hesap, sunucu veya bulut olmadan her şey tamamen cihazda çalışıyor. Jetpack Compose (Material 3) ile MVVM + Clean Architecture üzerine kuruldu; Room ile yerel veri, Hilt ile bağımlılık yönetimi, WorkManager ile arka plan işleri ve Mapbox Maps SDK ile harita görünümü içeriyor.",
+    tags: [
+      "Kotlin",
+      "Jetpack Compose",
+      "MVVM",
+      "Clean Architecture",
+      "Room",
+      "Hilt",
+      "WorkManager",
+      "Mapbox",
+    ],
+    featured: true,
+  },
+  {
     name: "ErasmusHub",
     tagline: "Full-stack Erasmus yönetim platformu",
     description:
       "Next.js 16 App Router ve TypeScript ile yazılmış full-stack Erasmus yönetim uygulaması. Backend mantığı Next.js API Routes üzerinde, veritabanı better-sqlite3 ile SQLite. React 19 bileşenleri, CSS Modules ve next-themes ile koyu/açık tema desteği içeriyor. Akıllı dashboard, vize kontrol listesi, bütçe takibi, onboarding akışı ve dijital seyahat pasaportu özellikleri var.",
     tags: ["Next.js 16", "TypeScript", "React 19", "SQLite", "API Routes"],
     href: "https://github.com/yunopo42/ErasmusApp",
-    featured: true,
+  },
+  {
+    name: "Temkinli Vakit",
+    tagline: "Konum tabanlı namaz vakitleri uygulaması",
+    description:
+      "Temkin dakikalarını da hesaba katan, konuma göre namaz vakitlerini gösteren ve bildirimlerle hatırlatan iki dilli (TR / EN) mobil uygulama. React Native (Expo) ve TypeScript ile geliştirildi; konum ve arka plan görevleri için expo-location / expo-background-task, yerel bildirimler için expo-notifications, durum yönetimi için Zustand ve kimlik doğrulama ile senkronizasyon için Supabase kullanıyor. KVKK uyumu, veri minimizasyonu ve açık rıza akışları tasarımın merkezinde.",
+    tags: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Supabase",
+      "Zustand",
+      "expo-notifications",
+      "KVKK",
+    ],
   },
   {
     name: "Vardiya & Personel Takip",
@@ -151,11 +201,12 @@ export const skills = [
     group: "Diller",
     items: [
       "Python",
+      "TypeScript",
+      "JavaScript",
+      "Kotlin",
       "Java",
       "C",
       "SQL",
-      "TypeScript",
-      "JavaScript",
       "Dart (Flutter)",
     ],
   },
@@ -164,12 +215,24 @@ export const skills = [
     items: [
       "Flask",
       "SQLAlchemy",
+      "NestJS",
       "Node.js",
       "Express",
       "Next.js API Routes",
       "PostgreSQL",
       "Supabase",
       "SQLite",
+    ],
+  },
+  {
+    group: "Mobil",
+    items: [
+      "React Native",
+      "Expo",
+      "Jetpack Compose",
+      "Room",
+      "Zustand",
+      "Clean Architecture",
     ],
   },
   {
