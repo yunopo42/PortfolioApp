@@ -11,32 +11,41 @@ import IntroScreen from "./IntroScreen";
  *
  * Animasyon HER tam sayfa yüklemesinde (F5 / yenileme) baştan oynar.
  * (Kullanıcı isteği: her açılışta karşılama animasyonu görünsün.)
+ *
+ * playing: yalnızca animasyon · reveal: isim yerine süzülürken site belirir · done
  */
 export default function IntroGate({ children }: { children: React.ReactNode }) {
-  const [done, setDone] = useState(false);
+  const [phase, setPhase] = useState<"playing" | "reveal" | "done">("playing");
 
-  // useCallback: fonksiyonun kimliği sabit kalsın ki
-  // IntroScreen içindeki zamanlayıcılar her render'da sıfırlanmasın.
-  const finish = useCallback(() => setDone(true), []);
+  // useCallback: fonksiyonların kimliği sabit kalsın ki
+  // IntroScreen içindeki animasyon her render'da baştan başlamasın.
+  const reveal = useCallback(() => setPhase("reveal"), []);
+  const finish = useCallback(() => setPhase("done"), []);
+  const open = phase !== "playing";
 
   // Animasyon sürerken arka planın kaymasını engelle.
   useEffect(() => {
-    document.body.style.overflow = done ? "" : "hidden";
+    document.body.style.overflow = phase === "done" ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [done]);
+  }, [phase]);
 
   return (
     <>
       <AnimatePresence>
-        {!done && <IntroScreen onDone={finish} />}
+        {phase !== "done" && (
+          <motion.div key="intro" exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+            <IntroScreen onReveal={reveal} onDone={finish} />
+          </motion.div>
+        )}
       </AnimatePresence>
 
       <motion.div
-        data-ready={done}
+        data-ready={open}
+        data-intro={phase}
         initial={{ opacity: 0 }}
-        animate={{ opacity: done ? 1 : 0 }}
+        animate={{ opacity: open ? 1 : 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="flex min-h-full flex-1 flex-col"
       >

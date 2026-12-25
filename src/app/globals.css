@@ -59,6 +59,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Açılış bitip kaydırma çubuğu gelince sayfa yana kaymasın. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -77,6 +79,11 @@ body {
 /* Yatay kayan satırlarda (mobil menü, sorular) çubuğu gizler. */
 .no-scrollbar {
   scrollbar-width: none;
+}
+
+/* İsim açılış katmanında süzülürken alttaki başlık çift görünmesin. */
+[data-intro="reveal"] #hero-name {
+  visibility: hidden;
 }
 
 /* Girişteki cümle, açılış animasyonu bitince token token belirir. */

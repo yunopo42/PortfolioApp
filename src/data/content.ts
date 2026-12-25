@@ -402,38 +402,6 @@ export const languages = [
   { name: "İngilizce", level: "B2 / C1 — Profesyonel çalışma yeterliliği" },
 ];
 
-// Gezilen yerler. Giriş animasyonundaki harita ve "Gezi" bölümü
-// bu listeden besleniyor. Sıra = rota çizim sırası.
-export type Place = {
-  city: string;
-  country: string;
-  lat: number;
-  lon: number;
-  home?: boolean;
-};
-
-/** Giriş animasyonundaki uçuş rotası: ev + gezilen ülkelerin başkentleri. */
-export const introRoute: Place[] = [
-  { city: "Konya", country: "Türkiye", lat: 37.87, lon: 32.48, home: true },
-  { city: "İstanbul", country: "Türkiye", lat: 41.01, lon: 28.98 },
-  { city: "Sofya", country: "Bulgaristan", lat: 42.7, lon: 23.32 },
-  { city: "Bükreş", country: "Romanya", lat: 44.43, lon: 26.1 },
-  { city: "Üsküp", country: "Makedonya", lat: 41.99, lon: 21.43 },
-  { city: "Priştine", country: "Kosova", lat: 42.66, lon: 21.16 },
-  { city: "Belgrad", country: "Sırbistan", lat: 44.79, lon: 20.45 },
-  { city: "Budapeşte", country: "Macaristan", lat: 47.5, lon: 19.04 },
-  { city: "Viyana", country: "Avusturya", lat: 48.21, lon: 16.37 },
-  { city: "Bratislava", country: "Slovakya", lat: 48.15, lon: 17.11 },
-  { city: "Prag", country: "Çekya", lat: 50.08, lon: 14.44 },
-  { city: "Varşova", country: "Polonya", lat: 52.23, lon: 21.01 },
-  { city: "Berlin", country: "Almanya", lat: 52.52, lon: 13.4 },
-  { city: "Amsterdam", country: "Hollanda", lat: 52.37, lon: 4.9 },
-  { city: "Brüksel", country: "Belçika", lat: 50.85, lon: 4.35 },
-  { city: "Paris", country: "Fransa", lat: 48.86, lon: 2.35 },
-  { city: "Roma", country: "İtalya", lat: 41.9, lon: 12.5 },
-  { city: "Vatikan", country: "Vatikan", lat: 41.9, lon: 12.45 },
-];
-
 /**
  * Gezilen iller. İsimler turkey-map-react paketindeki resmî il
  * adlarıyla birebir aynı olmalı (örn. "Afyon" değil "Afyonkarahisar"),

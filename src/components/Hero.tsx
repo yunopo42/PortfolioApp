@@ -10,7 +10,10 @@ export default function Hero() {
   return (
     <section className="mx-auto grid w-full max-w-6xl items-start gap-12 px-6 pb-20 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
       <div className="min-w-0 lg:sticky lg:top-28">
-        <h1 className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
+        <h1
+          id="hero-name"
+          className="font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl"
+        >
           {profile.name}
         </h1>
         <p className="mt-5 text-lg text-tech sm:text-xl">{profile.headline}</p>

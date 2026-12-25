@@ -1,285 +1,234 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { introRoute, profile, travelStats } from "@/data/content";
-import { project, arcPath, graticule, MAP_W, MAP_H } from "@/lib/projection";
+import { useEffect, useRef } from "react";
+import { profile } from "@/data/content";
 
-/* Animasyonun zaman çizelgesi (saniye).
-   Tek yerden ayarlanabilsin diye burada topluyoruz. */
+/* Zaman çizelgesi (ms). Açılışı hızlandırmak ya da uzatmak için burayı değiştir. */
 const T = {
-  mapIn: 1.3,
-  dotsStart: 1.7,
-  dotStep: 0.1,
-  arcsStart: 2.0,
-  arcStep: 0.12,
-  terminalOut: 3.5,
-  nameIn: 3.9,
-  finish: 5.6,
+  denoise: 2000, // gürültü → isim
+  hold: 450, // isim ekranın ortasında bekler
+  settle: 900, // isim girişteki yerine süzülür
 };
 
-const points = introRoute.map((p) => ({ ...p, ...project(p) }));
-const segments = points.slice(0, -1).map((a, i) => ({
-  d: arcPath(a, points[i + 1]),
-  key: `${a.city}-${points[i + 1].city}`,
-}));
-const grid = graticule();
+type Dot = { x: number; y: number; nx: number; ny: number; color: string; size: number; order: number };
 
-/** Harfleri tek tek yazan terminal satırı. */
-function Typed({
-  text,
-  delay,
-  className = "",
-}: {
-  text: string;
-  delay: number;
-  className?: string;
-}) {
-  const [shown, setShown] = useState(0);
-
-  useEffect(() => {
-    let i = 0;
-    let tick: ReturnType<typeof setInterval> | undefined;
-    const start = setTimeout(() => {
-      tick = setInterval(() => {
-        i += 1;
-        setShown(i);
-        if (i >= text.length && tick) clearInterval(tick);
-      }, 26);
-    }, delay * 1000);
-
-    return () => {
-      clearTimeout(start);
-      if (tick) clearInterval(tick);
-    };
-  }, [text, delay]);
-
-  return <span className={className}>{text.slice(0, shown)}</span>;
+/** Ortalaması 0, standart sapması 1 olan rastgele sayı (Box-Muller). */
+function gauss() {
+  return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
 }
 
-export default function IntroScreen({ onDone }: { onDone: () => void }) {
-  const reduceMotion = useReducedMotion();
+/** Başlıktaki kelimeleri ekrandaki gerçek yerleriyle bir tuvale çizip noktalara ayırır. */
+function sampleName(h1: HTMLElement, box: DOMRect, scale: number, count: number) {
+  const style = getComputedStyle(h1);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(box.width * scale);
+  canvas.height = Math.ceil(box.height * scale);
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const node = h1.firstChild;
+  if (!ctx || !node?.textContent) return [];
 
-  // Hareket azaltma tercihi açıksa animasyonu atla.
-  useEffect(() => {
-    if (!reduceMotion) return;
-    const t = setTimeout(onDone, 200);
-    return () => clearTimeout(t);
-  }, [reduceMotion, onDone]);
+  ctx.scale(scale, scale);
+  ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  if ("letterSpacing" in ctx) ctx.letterSpacing = style.letterSpacing;
+  const ascent = ctx.measureText("Y").fontBoundingBoxAscent;
 
-  // Animasyon bitince siteye geç.
-  useEffect(() => {
-    if (reduceMotion) return;
-    const t = setTimeout(onDone, T.finish * 1000);
-    return () => clearTimeout(t);
-  }, [reduceMotion, onDone]);
+  for (const m of node.textContent.matchAll(/\S+/g)) {
+    const range = document.createRange();
+    range.setStart(node, m.index);
+    range.setEnd(node, m.index + m[0].length);
+    const r = range.getBoundingClientRect();
+    ctx.fillText(m[0], r.left - box.left, r.top - box.top + ascent);
+  }
 
-  // Escape ile de geçilebilsin.
+  const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const filled: number[] = [];
+  for (let i = 0; i < width * height; i++) if (data[i * 4 + 3] > 128) filled.push(i);
+  if (!filled.length) return [];
+  return Array.from({ length: count }, () => {
+    const i = filled[Math.floor(Math.random() * filled.length)];
+    return { x: (i % width) + Math.random(), y: Math.floor(i / width) + Math.random() };
+  });
+}
+
+/**
+ * Açılış: difüzyon modellerindeki gibi gürültüden isme.
+ * Renkler CSS değişkenlerinden okunduğu için açık ve koyu temaya kendiliğinden uyar.
+ */
+export default function IntroScreen({
+  onReveal,
+  onDone,
+}: {
+  /** İsim yerine süzülmeye başladı: site arkada belirebilir. */
+  onReveal: () => void;
+  onDone: () => void;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const nameRef = useRef<HTMLParagraphElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    const canvas = canvasRef.current;
+    const name = nameRef.current;
+    const backdrop = backdropRef.current;
+    const h1 = document.getElementById("hero-name");
+    let frame = 0;
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const wait = (ms: number) => new Promise<void>((r) => timers.push(setTimeout(r, ms)));
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter") onDone();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onDone]);
 
-  if (reduceMotion) return null;
+    // Pencere genişliği değişirse ölçüler geçersiz kalır: doğrudan siteye geç.
+    // (Yükseklik sayılmaz; mobilde adres çubuğu onu sürekli değiştirir.)
+    const startWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth !== startWidth) onDone();
+    };
+    window.addEventListener("resize", onResize);
+
+    async function play() {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const ctx = canvas?.getContext("2d");
+      if (reduced || !canvas || !ctx || !name || !backdrop || !h1) return onDone();
+
+      // Yazı tipi gecikirse en fazla 1 saniye bekle.
+      await Promise.race([document.fonts.ready, wait(1000)]);
+      if (cancelled) return;
+
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      const box = h1.getBoundingClientRect();
+      const text = document.createRange();
+      text.selectNodeContents(h1);
+      const textWidth = text.getBoundingClientRect().width;
+      const scale = Math.min((W * 0.86) / textWidth, 1.8);
+      const left = (W - textWidth * scale) / 2;
+      const top = (H - box.height * scale) / 2;
+
+      Object.assign(name.style, {
+        left: `${box.left}px`,
+        top: `${box.top}px`,
+        width: `${box.width}px`,
+      });
+      const centred = `translate(${left - box.left}px, ${top - box.top}px) scale(${scale})`;
+      name.style.transform = centred;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      const css = getComputedStyle(document.documentElement);
+      const [fg, tech, travel] = ["--fg", "--tech", "--travel"].map((v) =>
+        css.getPropertyValue(v).trim(),
+      );
+      const lineHeight = parseFloat(getComputedStyle(h1).lineHeight) || box.height;
+      const lines = Math.max(1, Math.round(box.height / lineHeight));
+      const count = W < 640 ? 4500 : 11000;
+      const dots: Dot[] = sampleName(h1, box, scale, count).map((p, i) => ({
+        x: left + p.x,
+        y: top + p.y,
+        nx: W / 2 + gauss() * W * 0.32,
+        ny: H / 2 + gauss() * H * 0.32,
+        color: i % 3 === 0 ? tech : i % 3 === 1 ? travel : fg,
+        size: (W < 640 ? 1.2 : 1.6) + Math.random() * 1.4,
+        // Okuma sırası (0-1): ad soldan sağa, satır satır belirir.
+        order: (Math.floor((p.y / (box.height * scale)) * lines) + p.x / (textWidth * scale)) / lines,
+      }));
+      // Aynı renkler art arda çizilsin; fillStyle her noktada değişmesin.
+      dots.sort((a, b) => a.color.localeCompare(b.color));
+
+      await new Promise<void>((resolve) => {
+        const start = performance.now();
+        const draw = (now: number) => {
+          const t = Math.min((now - start) / T.denoise, 1);
+          // Difüzyonun ileri denklemi: x = √ᾱ·x₀ + √(1−ᾱ)·ε. ᾱ burada 0'dan 1'e gidiyor.
+          // Her nokta kendi sırası gelince gürültüden ayrılır.
+          const cooling = 1 + 0.12 * (1 - t); // bekleyen gürültü yavaşça toplanır
+          const cx = W / 2;
+          const cy = H / 2;
+
+          ctx.clearRect(0, 0, W, H);
+          ctx.globalAlpha = Math.min(1, t * 8);
+          let last = "";
+          for (const d of dots) {
+            if (d.color !== last) ctx.fillStyle = last = d.color;
+            const s = Math.min(Math.max((t - d.order * 0.5) / 0.5, 0), 1);
+            const alpha = 1 - (1 - s) ** 3;
+            const signal = Math.sqrt(alpha);
+            const noise = Math.sqrt(1 - alpha) * cooling;
+            ctx.fillRect(
+              cx + signal * (d.x - cx) + noise * (d.nx - cx),
+              cy + signal * (d.y - cy) + noise * (d.ny - cy),
+              d.size,
+              d.size,
+            );
+          }
+          if (t < 1 && !cancelled) frame = requestAnimationFrame(draw);
+          else resolve();
+        };
+        frame = requestAnimationFrame(draw);
+      });
+      if (cancelled) return;
+
+      // Noktalar yerini net yazıya bırakır.
+      name.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, fill: "forwards" });
+      canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: "forwards" });
+      await wait(T.hold);
+      if (cancelled) return;
+
+      // Sayfa aşağıdan açıldıysa (#projeler gibi) başlık ekranda değil: yalnızca sol.
+      if (box.bottom < 0 || box.top > H) return onDone();
+
+      name.animate([{ transform: centred }, { transform: "none" }], {
+        duration: T.settle,
+        easing: "cubic-bezier(0.65, 0, 0.15, 1)",
+        fill: "forwards",
+      });
+      // Site, isim yerine yaklaşınca belirir; yolda metnin üstünden geçmez.
+      await wait(T.settle * 0.55);
+      if (cancelled) return;
+      onReveal();
+      backdrop.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "forwards" });
+      await wait(T.settle * 0.45);
+      if (!cancelled) onDone();
+    }
+
+    play();
+    // Sekme arka plandaysa çizim durur; site hiçbir koşulda kapalı kalmasın.
+    timers.push(setTimeout(onDone, 7000));
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      timers.forEach(clearTimeout);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [onReveal, onDone]);
 
   return (
-    // "dark" sınıfı: sayfa açık temada olsa bile giriş ekranı koyu kalsın.
-    // Tema renkleri CSS değişkeni olduğu için bu blok içinde otomatik olarak
-    // karanlık değerlere düşüyorlar.
-    <motion.div
-      className="dark fixed inset-0 z-50 overflow-hidden bg-ink"
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.7, ease: "easeInOut" }}
-    >
-      {/* ---- Arka plandaki harita ----
-          preserveAspectRatio="slice": harita en/boy oranı ekrana uymasa bile
-          tüm alanı doldurur (kenarlardan taşarak), böylece dar/uzun ekranlarda
-          boş bölge kalmaz. */}
-      <motion.svg
-        viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-        className="absolute inset-0 h-full w-full"
-        preserveAspectRatio="xMidYMid slice"
+    <div className="fixed inset-0 z-50 overflow-hidden">
+      <div ref={backdropRef} className="absolute inset-0 bg-ink" />
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
+      {/* Hero'daki h1 ile aynı sınıflar: süzülme bitince birebir üst üste gelir. */}
+      <p
+        ref={nameRef}
         aria-hidden
-        initial={{ opacity: 0, scale: 1.08 }}
-        // Harita soluk belirir, terminal kaybolunca kısa süre parlar,
-        // sonra isim gelmeden SÖNER — böylece isim rahat okunur.
-        // times[] dizisi 0'dan başlayıp 1'de bitmeli.
-        animate={{ opacity: [0, 0, 0.35, 0.55, 0.75, 0.14, 0.12], scale: 1 }}
-        transition={{
-          opacity: {
-            duration: T.finish,
-            times: [
-              0,
-              T.mapIn / T.finish,
-              (T.mapIn + 0.7) / T.finish,
-              T.terminalOut / T.finish,
-              (T.terminalOut + 0.3) / T.finish,
-              T.nameIn / T.finish,
-              1,
-            ],
-          },
-          scale: { duration: 2.6, delay: T.mapIn, ease: "easeOut" },
-        }}
+        className="absolute origin-top-left font-display text-5xl font-bold leading-[0.95] tracking-tight text-fg opacity-0 sm:text-7xl"
       >
-        {/* Enlem / boylam ızgarası */}
-        <g stroke="var(--color-line)" strokeWidth={1} opacity={0.9}>
-          {grid.vertical.map((x) => (
-            <line key={`v${x}`} x1={x} y1={0} x2={x} y2={MAP_H} />
-          ))}
-          {grid.horizontal.map((y) => (
-            <line key={`h${y}`} x1={0} y1={y} x2={MAP_W} y2={y} />
-          ))}
-        </g>
-
-        {/* Uçuş rotaları */}
-        <g fill="none" stroke="var(--color-travel)" strokeWidth={1.4} strokeLinecap="round">
-          {segments.map((seg, i) => (
-            <motion.path
-              key={seg.key}
-              d={seg.d}
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 0.7 }}
-              transition={{
-                duration: 0.55,
-                delay: T.arcsStart + i * T.arcStep,
-                ease: "easeInOut",
-              }}
-            />
-          ))}
-        </g>
-
-        {/* Şehirler */}
-        {points.map((p, i) => (
-          <motion.g
-            key={p.city}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.4,
-              delay: T.dotsStart + i * T.dotStep,
-              ease: "backOut",
-            }}
-            style={{ transformOrigin: `${p.x}px ${p.y}px` }}
-          >
-            <circle
-              cx={p.x}
-              cy={p.y}
-              r={p.home ? 9 : 6}
-              fill={p.home ? "var(--color-travel)" : "var(--color-tech)"}
-              opacity={0.18}
-            />
-            <circle
-              cx={p.x}
-              cy={p.y}
-              r={p.home ? 3.6 : 2.4}
-              fill={p.home ? "var(--color-travel)" : "var(--color-tech)"}
-            />
-          </motion.g>
-        ))}
-      </motion.svg>
-
-      {/* ---- Terminal penceresi ---- */}
-      <motion.div
-        className="relative z-10 flex h-full items-center justify-center p-5 sm:p-6"
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 0 }}
-        transition={{ duration: 0.5, delay: T.terminalOut }}
-      >
-        <motion.div
-          className="w-full max-w-[34rem] overflow-hidden rounded-xl border border-line/80 bg-black/55 shadow-2xl shadow-black/50 backdrop-blur-md"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-        >
-          {/* Pencere başlık çubuğu */}
-          <div className="flex items-center gap-2 border-b border-line/60 bg-white/[0.03] px-4 py-2.5">
-            <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-            <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-            <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-            <span className="ml-2 font-mono text-xs text-muted">
-              gezgin@portfolio ~
-            </span>
-          </div>
-
-          {/* Komutlar — çıktı satırları parlak renklerle okunur */}
-          <div className="px-5 py-5 font-mono text-sm leading-relaxed text-fg sm:text-base">
-            <div>
-              <span className="text-tech">$</span>{" "}
-              <Typed text="whoami" delay={0.3} />
-            </div>
-            <div className="text-white">
-              <Typed
-                text={`${profile.name} — ${profile.headline}`}
-                delay={0.75}
-              />
-            </div>
-
-            <div className="mt-3">
-              <span className="text-tech">$</span>{" "}
-              <Typed text="cat ilgi-alanlari.txt" delay={1.25} />
-            </div>
-            <div className="text-tech">
-              <Typed text="GenAI · Backend · Database · Mobil" delay={1.85} />
-            </div>
-
-            <div className="mt-3">
-              <span className="text-tech">$</span>{" "}
-              <Typed text="./gezgin --özet" delay={2.35} />
-            </div>
-            <div className="text-travel">
-              <Typed
-                text={`${travelStats.countries} ülke · ${travelStats.provinces} il · 1 sırt çantası`}
-                delay={2.85}
-              />
-            </div>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      {/* ---- İsim ----
-          Arkadaki radyal koyu vignette, harita üzerinde ismin her zaman
-          okunmasını garanti eder. */}
-      <motion.div
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: T.nameIn }}
-      >
-        <div
-          className="absolute left-1/2 top-1/2 h-[420px] w-[820px] max-w-[140vw] -translate-x-1/2 -translate-y-1/2"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 45%, transparent 75%)",
-          }}
-        />
-        <motion.h1
-          className="relative text-5xl font-semibold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)] sm:text-7xl"
-          initial={{ y: 18, filter: "blur(10px)" }}
-          animate={{ y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.9, delay: T.nameIn, ease: "easeOut" }}
-        >
-          {profile.name}
-        </motion.h1>
-        <motion.p
-          className="relative mt-4 font-mono text-sm text-tech drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-lg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: T.nameIn + 0.45 }}
-        >
-          {profile.headline}
-        </motion.p>
-      </motion.div>
-
-      {/* ---- Geç butonu ---- */}
+        {profile.name}
+      </p>
       <button
+        type="button"
         onClick={onDone}
-        className="absolute bottom-6 right-6 z-30 rounded-full border border-line px-4 py-2 font-mono text-xs text-muted transition hover:border-tech hover:text-tech"
+        className="absolute bottom-6 right-6 min-h-11 rounded-xl border border-line bg-surface px-5 text-sm text-muted transition hover:border-fg/40 hover:text-fg"
       >
-        geç →
+        Geç
       </button>
-    </motion.div>
+    </div>
   );
 }
