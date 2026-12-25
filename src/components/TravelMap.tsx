@@ -20,8 +20,8 @@ import {
   europeCountries,
   travelStats,
   profile,
-  links,
 } from "@/data/content";
+import Creator from "./Creator";
 
 // Set kullanıyoruz çünkü 81 il için 81 kez dizi taramak yerine
 // tek adımda "bu il gezildi mi?" sorusunu cevaplıyor.
@@ -35,14 +35,14 @@ const STATS = [
 
 export default function TravelMap() {
   return (
-    <section id="gezi" className="mx-auto w-full max-w-5xl scroll-mt-20 px-6 py-16">
+    <section id="gezi" className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-16">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 className="flex items-baseline gap-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
           <span className="font-mono text-sm text-travel">04</span>
           Gezi
         </h2>
@@ -151,33 +151,14 @@ export default function TravelMap() {
         </ul>
       </motion.div>
 
-      <motion.p
-        className="mt-10 text-sm text-muted"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6 }}
       >
-        Gezdiğim yerleri{" "}
-        <a
-          href={links.youtube}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="text-travel underline underline-offset-4 transition hover:opacity-80"
-        >
-          Bir Deli Gezgin
-        </a>{" "}
-        kanalında ve{" "}
-        <a
-          href={links.instagram}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="text-travel underline underline-offset-4 transition hover:opacity-80"
-        >
-          @bir_deligezgin
-        </a>{" "}
-        hesabında paylaşıyorum.
-      </motion.p>
+        <Creator />
+      </motion.div>
     </section>
   );
 }

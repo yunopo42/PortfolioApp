@@ -12,7 +12,7 @@ const SECTIONS = [
 export default function SiteNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/60 bg-ink/80 backdrop-blur-md">
-      <nav className="mx-auto max-w-5xl px-6 py-3 sm:py-4">
+      <nav className="mx-auto max-w-6xl px-6 py-3 sm:py-4">
         <div className="flex items-center justify-between gap-4">
           <a href="#" className="font-mono text-sm text-fg transition hover:text-tech">
             {profile.name.split(" ").map((w) => w[0]).join("")}

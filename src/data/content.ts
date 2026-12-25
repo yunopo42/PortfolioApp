@@ -25,6 +25,13 @@ export const links = {
   email: "mailto:yunusemreatmaz@gmail.com",
 };
 
+/** Instagram vitrini. Takipçi sayısı değiştikçe burayı güncelle. */
+export const creator = {
+  brand: "Bir Deli Gezgin",
+  handle: "bir_deligezgin",
+  followers: "3.300+",
+};
+
 export const education = [
   {
     school: "KTO Karatay Üniversitesi",
@@ -68,131 +75,120 @@ export type Project = {
   tagline: string;
   description: string;
   tags: string[];
-  href?: string;
-  featured?: boolean;
+  /** Kartın görsel sahnesinin zemin rengi (projenin kendi marka rengi). */
+  accent: string;
+  /** Tarayıcı çerçevesinde gösterilen yatay ekran görüntüsü. */
+  web?: string;
+  /** Telefon çerçevesinde gösterilen dikey ekran görüntüleri. */
+  phones?: string[];
+  /** Yalnızca ziyaretçinin açabildiği adresler: gizli repo linki koyma. */
+  links: { label: string; href: string }[];
+  /** Yayın durumu gibi kısa bir not. */
+  status?: string;
 };
 
+// İlk proje tam genişlikte, diğerleri ikili sırada gösterilir.
 export const projects: Project[] = [
   {
     name: "Ambarcı",
-    tagline: "Yapay zekâ asistanlı çok şirketli stok takip sistemi",
+    tagline: "Yapay zekâ asistanlı stok takip sistemi",
     description:
-      "Bitirme projem (Senior Design): saha çalışanlarının mobil uygulamadaki yapay zekâ asistanıyla yazarak veya konuşarak stok işlemi yaptığı, yöneticilerin ise web panelinden yönettiği çok şirketli stok takip sistemi. Mobil (Expo) ve web (Next.js) aynı REST API'yi (NestJS) kullanıyor; veriler Supabase PostgreSQL'de, şirketler arası izolasyon ve kimlik doğrulama ile tutuluyor. Asistan yalnızca öneri üretiyor; stok ancak kullanıcı onayladığında tek bir veritabanı transaction'ıyla değişiyor. Ortak Zod şemaları API ve istemcilerde aynı tipleri paylaşıyor; ürünler Excel/CSV ile içe aktarılabiliyor.",
-    tags: [
-      "NestJS",
-      "Next.js",
-      "Expo",
-      "React Native",
-      "TypeScript",
-      "Supabase",
-      "PostgreSQL",
-      "Zod",
-      "Claude API",
+      "Bitirme projem. Saha çalışanı asistana yazarak veya konuşarak stok işlemi başlatıyor, irsaliyeyi fotoğrafından okutuyor; yönetici her şeyi web panelinden izliyor. Asistan yalnızca öneri hazırlıyor: stok, kullanıcı onayladığında tek bir veritabanı transaction'ıyla değişiyor. Şirketlerin verileri birbirinden izole.",
+    tags: ["NestJS", "Next.js", "React Native", "Expo", "TypeScript", "PostgreSQL", "Supabase", "Drizzle", "Zod", "Claude API"],
+    accent: "#1e3a8a",
+    web: "/projects/ambarci.webp",
+    phones: ["/projects/ambarci-mobil.webp"],
+    links: [
+      { label: "Canlı panel", href: "https://ambarci-app.vercel.app" },
+      { label: "Kaynak kod", href: "https://github.com/yunopo42/AmbarciApp" },
     ],
-    href: "https://ambarci-app.vercel.app",
-    featured: true,
+  },
+  {
+    name: "Pasaportik",
+    tagline: "Damgalı dijital gezi pasaportu",
+    description:
+      "Gezilen ülke ve şehirleri damgaya dönüştüren Android uygulaması. Rotalar, uçuşlar, anılar ve günlük quiz bir arada; hesap ve sunucu yok, bütün kayıtlar telefonda kalıyor.",
+    tags: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Room", "Hilt", "WorkManager", "Mapbox"],
+    accent: "#d9534f",
+    phones: ["/projects/pasaportik-1.webp", "/projects/pasaportik-2.webp"],
+    links: [{ label: "pasaportik.me", href: "https://pasaportik.me" }],
+    status: "Yakında Google Play'de",
+  },
+  {
+    name: "Temkinli Vakit",
+    tagline: "Temkinli namaz vakitleri uygulaması",
+    description:
+      "Temkinli vakti ve ezan saatini birlikte gösteren Türkçe / İngilizce uygulama. Ezan saatinde bildirim, kıble pusulası, namaz takibi ve zikirmatik içeriyor; ana ekranın manzarası günün vaktine göre değişiyor.",
+    tags: ["React Native", "Expo", "TypeScript", "Zustand", "expo-notifications", "expo-location"],
+    accent: "#14503f",
+    phones: ["/projects/vakit-1.webp", "/projects/vakit-2.webp"],
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.yunopo42.vakit" },
+      { label: "temkinlivakit.site", href: "https://www.temkinlivakit.site/" },
+    ],
   },
   {
     name: "FlowDesk",
     tagline: "Ekip, görev ve staj takip platformu",
     description:
-      "TSE stajım kapsamında geliştirdiğim; yazılım ekipleri, mentörler ve stajyerler için ekip, görev ve staj takip platformu. Rol tabanlı yetkilendirme (Admin / Member / Intern), GitHub bağlantılı görev teslimleri için mentör inceleme akışı, CSRF koruması, parola hashleme, istek sınırlama ve e-posta doğrulama içeriyor; uygulama pytest test paketiyle doğrulandı.",
-    tags: [
-      "Python",
-      "Flask",
-      "SQLAlchemy",
-      "Alembic",
-      "Jinja2",
-      "Tailwind CSS",
-      "Chart.js",
-      "pytest",
+      "TSE stajımda geliştirdim. Rol tabanlı yetkilendirme, GitHub bağlantılı görev teslimleri ve mentör inceleme akışı var; CSRF koruması, istek sınırlama ve e-posta doğrulama pytest ile test edildi.",
+    tags: ["Python", "Flask", "SQLAlchemy", "Alembic", "Jinja2", "Tailwind CSS", "Chart.js", "pytest"],
+    accent: "#4636c7",
+    web: "/projects/flowdesk.webp",
+    links: [
+      { label: "Kaynak kod", href: "https://github.com/yunopo42/FlowDesk---Ekip_ve_Gorev_Yonetim_Sistemi" },
     ],
-    href: "https://github.com/yunopo42/FlowDesk-TaskManagementSystemForTeams",
-    featured: true,
   },
   {
     name: "Otonom Sera 365",
-    tagline: "Yapay zekâ destekli akıllı sera sistemi",
+    tagline: "Yapay zekâ destekli akıllı sera",
     description:
-      "Donanım, backend, yapay zekâ ve web arayüzünü birleştiren uçtan uca IoT sera sistemi. Node.js + Express backend'i Render üzerinde çalışıyor, ESP32 cihazlarıyla HiveMQ Cloud üzerinden MQTT ile gerçek zamanlı haberleşiyor. Sensör verileri ve AI analiz sonuçları Supabase PostgreSQL'de tutuluyor; fan, pompa ve LED kontrolü Python ile eğitilmiş Random Forest modeliyle otonom olarak yapılıyor. TensorFlow.js ve ESP32-CAM ile CNN tabanlı bitki hastalığı tespiti de mevcut.",
-    tags: [
-      "Node.js",
-      "Express",
-      "MQTT",
-      "Supabase",
-      "PostgreSQL",
-      "TensorFlow.js",
-      "ESP32",
-      "Random Forest",
-    ],
-    href: "https://github.com/yunopo42/Otonom-Sera-365",
-    featured: true,
-  },
-  {
-    name: "Pasaportik",
-    tagline: "Cihazda çalışan gezi günlüğü uygulaması",
-    description:
-      "Gezdiğim ülke ve şehirleri damgalı bir dijital pasaportta toplayan Android gezi günlüğü uygulaması: hayal listesi, telefonda kalan anılar, rotalar ve uçuşlar, günlük quiz. Hesap, sunucu veya bulut olmadan her şey tamamen cihazda çalışıyor. Jetpack Compose (Material 3) ile MVVM + Clean Architecture üzerine kuruldu; Room ile yerel veri, Hilt ile bağımlılık yönetimi, WorkManager ile arka plan işleri ve Mapbox Maps SDK ile harita görünümü içeriyor.",
-    tags: [
-      "Kotlin",
-      "Jetpack Compose",
-      "MVVM",
-      "Clean Architecture",
-      "Room",
-      "Hilt",
-      "WorkManager",
-      "Mapbox",
-    ],
-    featured: true,
+      "ESP32 sensörleri MQTT üzerinden Node.js backend'ine bağlanıyor; fan, pompa ve LED'i Random Forest modeli yönetiyor. ESP32-CAM görüntülerinden CNN ile bitki hastalığı tespiti yapıyor.",
+    tags: ["Node.js", "Express", "MQTT", "Supabase", "TensorFlow.js", "Scikit-learn", "ESP32"],
+    accent: "#0f5c5c",
+    web: "/projects/otonom-sera.webp",
+    links: [{ label: "Kaynak kod", href: "https://github.com/yunopo42/Otonom-Sera-365" }],
   },
   {
     name: "ErasmusHub",
-    tagline: "Full-stack Erasmus yönetim platformu",
+    tagline: "Erasmus yönetim platformu",
     description:
-      "Next.js 16 App Router ve TypeScript ile yazılmış full-stack Erasmus yönetim uygulaması. Backend mantığı Next.js API Routes üzerinde, veritabanı better-sqlite3 ile SQLite. React 19 bileşenleri, CSS Modules ve next-themes ile koyu/açık tema desteği içeriyor. Akıllı dashboard, vize kontrol listesi, bütçe takibi, onboarding akışı ve dijital seyahat pasaportu özellikleri var.",
-    tags: ["Next.js 16", "TypeScript", "React 19", "SQLite", "API Routes"],
-    href: "https://github.com/yunopo42/ErasmusApp",
-  },
-  {
-    name: "Temkinli Vakit",
-    tagline: "Konum tabanlı namaz vakitleri uygulaması",
-    description:
-      "Temkin dakikalarını da hesaba katan, konuma göre namaz vakitlerini gösteren ve bildirimlerle hatırlatan iki dilli (TR / EN) mobil uygulama. React Native (Expo) ve TypeScript ile geliştirildi; konum ve arka plan görevleri için expo-location / expo-background-task, yerel bildirimler için expo-notifications, durum yönetimi için Zustand ve kimlik doğrulama ile senkronizasyon için Supabase kullanıyor. KVKK uyumu, veri minimizasyonu ve açık rıza akışları tasarımın merkezinde.",
-    tags: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Supabase",
-      "Zustand",
-      "expo-notifications",
-      "KVKK",
-    ],
-  },
-  {
-    name: "Vardiya & Personel Takip",
-    tagline: "Clomosy ile geliştirilmiş mobil takip uygulaması",
-    // TODO: Açıklamayı kendi cümlelerinle netleştir — hangi özellikler var,
-    // staj/iş kapsamında mı yapıldı vb.
-    description:
-      "Clomosy düşük kodlu (low-code) platformu üzerinde geliştirilmiş, ekiplerin vardiya ve personel takibini kolaylaştıran mobil uygulama. Personel kayıtları ve vardiya planlaması tek yerden yönetiliyor.",
-    tags: ["Clomosy", "Low-Code", "Mobil"],
-    href: "https://github.com/yunopo42/Vardiya-Ve-Personel-Takip-Uygulamas-Clomosy",
+      "Vize kontrol listesi, bütçe takibi, takvim ve dijital seyahat pasaportunu tek yerde toplayan full-stack web uygulaması. Koyu ve açık temayı destekliyor.",
+    tags: ["Next.js 16", "React 19", "TypeScript", "SQLite", "CSS Modules"],
+    accent: "#3b6fd4",
+    web: "/projects/erasmushub.webp",
+    links: [{ label: "Kaynak kod", href: "https://github.com/yunopo42/ErasmusApp" }],
   },
   {
     name: "Ultimate Finance Terminal",
     tagline: "Masaüstü finans takip uygulaması",
     description:
-      "Python ve CustomTkinter ile geliştirilmiş, katmanlı (veri / servis / arayüz) mimariye sahip masaüstü finans uygulaması. requests ve BeautifulSoup ile altın, dolar ve euro fiyatlarını anlık takip ediyor; portföy takibi, Matplotlib ile geçmiş fiyat grafikleri, SQLite ile veri kalıcılığı ve eşik tabanlı masaüstü fiyat alarmları sunuyor.",
+      "Altın, dolar ve euro fiyatlarını web'den çekip portföy değerini hesaplıyor, geçmişi grafikle gösteriyor ve eşik aşıldığında masaüstü alarmı veriyor. Veri, servis ve arayüz katmanları ayrı.",
     tags: ["Python", "CustomTkinter", "BeautifulSoup", "Matplotlib", "SQLite"],
-    href: "https://github.com/yunopo42/ULTIMATE-FINANCE-TERMINAL",
+    accent: "#46566b",
+    web: "/projects/ultimate-finance.webp",
+    links: [{ label: "Kaynak kod", href: "https://github.com/yunopo42/ULTIMATE-FINANCE-TERMINAL" }],
   },
   {
-    name: "Teknofest Robotaxi",
-    tagline: "Gerçek zamanlı şerit tespit sistemi",
+    name: "Vardiya & Personel Takip",
+    tagline: "Clomosy ile personel yönetimi",
     description:
-      "Otonom sürüş senaryoları için OpenCV ile gerçek zamanlı şerit tespit hattı. Canny kenar tespiti, Hough dönüşümü, eşikleme ve kontur tespiti tekniklerini kullanarak sürekli video karelerinden şerit sınırlarını çıkarıyor.",
-    tags: ["Python", "OpenCV", "NumPy", "Computer Vision"],
-    href: "https://github.com/yunopo42/ROBOTAKSI",
+      "Yönetici vardiya atıyor, giriş ve çıkışları izliyor; çalışan izin ve mola taleplerini aynı uygulamadan gönderiyor. Personel girişi PIN koduyla yapılıyor.",
+    tags: ["Clomosy", "Low-Code", "Mobil"],
+    accent: "#2a7ab0",
+    web: "/projects/vardiya.webp",
+    links: [
+      { label: "Kaynak kod", href: "https://github.com/yunopo42/Vardiya-Ve-Personel-Takip-Uygulamas-Clomosy" },
+    ],
+  },
+  {
+    name: "Teknofest Robotaksi",
+    tagline: "Gerçek zamanlı şerit tespiti",
+    description:
+      "Otonom sürüş için video karelerinden şerit sınırlarını çıkaran görüntü işleme hattı: eşikleme, Canny kenar tespiti, Hough dönüşümü ve kontur tespiti.",
+    tags: ["Python", "OpenCV", "NumPy"],
+    accent: "#23272e",
+    links: [],
   },
 ];
 

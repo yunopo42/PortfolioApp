@@ -24,7 +24,7 @@ export default function Page() {
       </main>
 
       <footer className="border-t border-line/60 px-6 py-8">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 font-mono text-xs text-muted sm:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 font-mono text-xs text-muted sm:flex-row">
           <p>
             © {new Date().getFullYear()} {profile.name} · Next.js & Tailwind ile
             yapıldı
